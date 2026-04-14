@@ -1,3 +1,27 @@
+:root {
+  --bg-primary: transparent;
+  --bg-nav: #eee;
+  --text-primary: #000000;
+  --text-secondary: gray;
+  --border-color: silver;
+  --textbox-border: darkgray;
+  --selection-bg: #add6ff;
+  --scrollbar-thumb: #c1c1c1;
+  --dialog-bg: #ffffff;
+  --dialog-text: #000000;
+}
+[data-theme="dark"] {
+  --bg-primary: #1e1e1e;
+  --bg-nav: #252526;
+  --text-primary: #d4d4d4;
+  --text-secondary: #808080;
+  --border-color: #3c3c3c;
+  --textbox-border: #3c3c3c;
+  --selection-bg: #264f78;
+  --scrollbar-thumb: #424242;
+  --dialog-bg: #252526;
+  --dialog-text: #d4d4d4;
+}
 html, body {
   height: 100%; box-sizing: border-box; margin: 0;
 }
@@ -7,22 +31,44 @@ textarea {
   font-family: monospace;
 }
 #textbox {
-  border-right: 1px solid PaleTurquoise;
+  border-right: 1px solid var(--textbox-border);
   border-radius: 0px;
-  border-color: darkgray;
-  background-color: transparent;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   width: 100%;
   padding: 0.5em;
   overflow-y: scroll;
+  caret-color: var(--text-primary);
+}
+#textbox::selection {
+  background-color: var(--selection-bg);
+}
+#textbox::-webkit-scrollbar {
+  width: 10px;
+}
+#textbox::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+#textbox::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 5px;
 }
 nav {
   position: fixed; bottom: 0; left: 0;
   box-sizing: border-box; width: 100%; height: 2rem; padding: 0 0.5em;
-  background-color: #eee; border-top: 1px solid silver;
-  line-height: 2rem; color: gray; font-family: sans-serif; font-size: 85%;
+  background-color: var(--bg-nav); border-top: 1px solid var(--border-color);
+  line-height: 2rem; color: var(--text-secondary); font-family: sans-serif; font-size: 85%;
 }
 #controls {
   float: right;
+}
+#controls a, #controls label {
+  color: var(--text-secondary);
+}
+#filename {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
 }
 #save a {
   text-decoration: none;
@@ -35,7 +81,26 @@ nav {
 }
 #about-icon {
   text-decoration: none;
-  color: black;
+  color: var(--text-secondary);
   font-weight: bold;
+}
+#theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 0.25em;
+  color: var(--text-secondary);
+}
+#theme-toggle:hover {
+  opacity: 0.7;
+}
+#about {
+  background: var(--dialog-bg);
+  color: var(--dialog-text);
+  border: 1px solid var(--border-color);
+}
+#about a {
+  color: #4da6ff;
 }
 @media print { nav { display: none; } }
