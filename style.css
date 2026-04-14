@@ -65,10 +65,10 @@ nav {
 #controls a, #controls label {
   color: var(--text-secondary);
 }
-#controls input[type="text"] {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
+#filename {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
 }
 #save a {
   text-decoration: none;
