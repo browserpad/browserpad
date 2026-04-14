@@ -10,19 +10,17 @@
   --dialog-bg: #ffffff;
   --dialog-text: #000000;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-primary: #1e1e1e;
-    --bg-nav: #252526;
-    --text-primary: #d4d4d4;
-    --text-secondary: #808080;
-    --border-color: #3c3c3c;
-    --textbox-border: #3c3c3c;
-    --selection-bg: #264f78;
-    --scrollbar-thumb: #424242;
-    --dialog-bg: #252526;
-    --dialog-text: #d4d4d4;
-  }
+[data-theme="dark"] {
+  --bg-primary: #1e1e1e;
+  --bg-nav: #252526;
+  --text-primary: #d4d4d4;
+  --text-secondary: #808080;
+  --border-color: #3c3c3c;
+  --textbox-border: #3c3c3c;
+  --selection-bg: #264f78;
+  --scrollbar-thumb: #424242;
+  --dialog-bg: #252526;
+  --dialog-text: #d4d4d4;
 }
 html, body {
   height: 100%; box-sizing: border-box; margin: 0;
