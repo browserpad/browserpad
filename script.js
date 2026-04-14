@@ -2,15 +2,12 @@ var textbox = document.querySelector('#textbox');
 var timeoutID = null;
 var filenameBox = document.querySelector('#filename');
 
-// Automatically load/save cache in local storage when opening and closing the page
 textbox.value = localStorage.getItem('browserpad') || '';
-textbox.setSelectionRange(textbox.value.length, textbox.value.length); // Place caret at end of content
-calcStats(); // Update counters after loading
+textbox.setSelectionRange(textbox.value.length, textbox.value.length);
+calcStats();
 function storeLocally() { localStorage.setItem('browserpad', textbox.value); }
 window.beforeunload = storeLocally;
 
-// Allow inputting tabs in the textarea instead of changing focus to the next element
-// (must use onkeydown to prevent default behavior of moving focus)
 textbox.onkeydown = function (event) {
     if (event.key === "Tab") {
         event.preventDefault();
@@ -21,15 +18,11 @@ textbox.onkeydown = function (event) {
 };
 
 textbox.onkeyup = function () {
-    // Calculate text stats (using onkeyup is needed to update the count when deleting text)
     calcStats();
-
-    // Auto-save to local storage (at most once per second)
     window.clearTimeout(timeoutID);
     timeoutID = window.setTimeout(storeLocally, 1000);
 };
 
-// Calculate and display character, words and line counts
 function calcStats() {
     updateCount('char', textbox.value.length);
     updateCount('word', textbox.value === "" ? 0 : textbox.value.replace(/\s+/g, ' ').split(' ').length);
@@ -39,27 +32,24 @@ function updateCount(item, value) {
     document.querySelector('#' + item + '-count').textContent = value;
 }
 
-// Save textarea contents as a text file
 document.querySelector('#save a').onclick = function () {
     this.download = (filenameBox.value || 'browserpad.txt').replace(/^([^.]*)$/, "$1.txt");
     this.href = URL.createObjectURL(new Blob([document.querySelector('#textbox').value], { type: 'text/plain' }));
 };
 
-// Load contents from a text file
 document.querySelector('#open a').onclick = function () {
     document.querySelector('#open input').click();
 };
 document.querySelector('#open input').onchange = function () {
     var reader = new FileReader();
-    reader.file = this.files[0]; // Custom property so the filenameBox can be set from within reader.onload()
+    reader.file = this.files[0];
     reader.onload = function () {
         filenameBox.value = this.file.name;
-        textbox.value = this.result; // this = FileReader object
+        textbox.value = this.result;
     };
-    reader.readAsText(this.files[0]); // this = input element
+    reader.readAsText(this.files[0]);
 };
 
-//Toggle Fullwidth vs 80 Column
 document.querySelector('#fullwidth').onchange = function () {
     if (this.checked == true) {
         document.getElementById('textbox').style.width = "calc(80ch + 1.5em + " + (textbox.offsetWidth - textbox.clientWidth) + "px)";
@@ -68,18 +58,15 @@ document.querySelector('#fullwidth').onchange = function () {
     }
 };
 
-// Toggle spell-checking
 document.querySelector('#spellcheck').onchange = function () {
     textbox.spellcheck = this.checked;
 };
-textbox.spellcheck = document.querySelector('#spellcheck').checked; // Initialize
+textbox.spellcheck = document.querySelector('#spellcheck').checked;
 
-// Print the content
 document.querySelector("#print").onclick = function () {
     window.print();
 };
 
-// Keyboard shortcuts for the save and load functions (`Ctrl+S`, `Ctrl+O`)
 document.onkeydown = function (event) {
     if (event.ctrlKey) {
         if (event.key === "s") {
@@ -93,7 +80,30 @@ document.onkeydown = function (event) {
     }
 }
 
-// Show the about dialog
 document.querySelector("#about-icon").onclick = function () {
     document.querySelector("#about").showModal();
 };
+
+var themeToggle = document.querySelector('#theme-toggle');
+var sunIcon = '☀';
+var moonIcon = '☾';
+
+function getPreferredTheme() {
+    var saved = localStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeToggle.textContent = theme === 'dark' ? sunIcon : moonIcon;
+    localStorage.setItem('theme', theme);
+}
+
+function toggleTheme() {
+    var current = document.documentElement.getAttribute('data-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+themeToggle.addEventListener('click', toggleTheme);
+setTheme(getPreferredTheme());
